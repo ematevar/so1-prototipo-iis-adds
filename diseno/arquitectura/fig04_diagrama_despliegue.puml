@@ -1,0 +1,25 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam linetype ortho
+skinparam dpi 250
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam nodesep 35
+skinparam ranksep 45
+
+rectangle "Nube Microsoft Azure · East US 2 · VM: vm-hyperv-ha (Standard_D4s_v3: 4 vCPU, 16 GiB RAM, 256 GiB SSD)" #EEF2FF;line:4338CA;text:1E1B4B {
+  rectangle "Sistema Anfitrion: Windows Server 2025 Datacenter · Rol Hyper-V (Virtualizacion Anidada)" #F8FAFC;line:475569;text:0F172A {
+    rectangle "DC01\nGen 1 · 2 vCPU · 2048 MB\nVHDX 40 GB · WS 2022\nAD DS, DNS, DHCP" as D1 #CCFBF1;line:0D9488
+    rectangle "DC02\nGen 1 · 2 vCPU · 2048 MB\nVHDX 40 GB · WS 2022\nAD DS, DNS, DHCP" as D2 #CCFBF1;line:0D9488
+    rectangle "WEB01\nGen 1 · 2 vCPU · 2048 MB\nVHDX 40 GB · WS 2022\nIIS, ASP.NET, NLB, DFS-R" as W1 #DBEAFE;line:1D4ED8
+    rectangle "WEB02\nGen 1 · 2 vCPU · 2048 MB\nVHDX 40 GB · WS 2022\nIIS, ASP.NET, NLB, DFS-R" as W2 #DBEAFE;line:1D4ED8
+  }
+}
+
+note bottom
+  Total asignado a VMs: 8192 MB RAM (50% del host) · Discos dinamicos clonados desde plantilla Sysprep.
+  Acceso administrativo externo por RDP (TCP 3389) hacia 20.81.161.216; red interna aislada LAN-HA.
+end note
+@enduml

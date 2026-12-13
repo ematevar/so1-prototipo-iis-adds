@@ -16,19 +16,23 @@
       <span>CONTINUIDAD<small>UPT · SISTEMAS OPERATIVOS I</small></span>
     </a>
     <nav aria-label="Principal">
-      <a href="#arquitectura">Arquitectura</a>
-      <a href="#evidencia">Resultados</a>
+      <a href="#problema">Problema</a>
+      <a href="#investigacion">Investigación</a>
+      <a href="#diseno">Diseño</a>
+      <a href="#implementacion">Implementación</a>
+      <a href="#resultados">Resultados</a>
       <a href="#entrega">Entregables</a>
-      <a href="fuentes.html">Biblioteca (91 PDFs)</a>
+      <a href="fuentes.html">91 PDFs</a>
     </nav>
-    <span class="semester">Unidad III · 2026-II</span>
+    <span class="semester">2026-II · Unidad III</span>
   </header>
 
   <main>
     <section class="hero" id="inicio">
       <div>
-        <h1>Alta disponibilidad medida en vivo.</h1>
-        <p class="lead">Implementación y validación empírica de un portal académico en IIS con clúster NLB, controladores de dominio redundantes, DNS integrado, DHCP failover y replicación DFS-R sobre Windows Server 2022.</p>
+        <h1>Portal académico siempre disponible en Windows Server</h1>
+        <p class="lead">Clúster NLB de IIS con controladores de dominio redundantes, DNS integrado, DHCP failover y replicación de contenido con DFS-R. Curso SI-682 Sistemas Operativos I (Ciclo 2026-II), docente Mtro. Renzo Alberto Taco Coayla.</p>
+        <p class="lead" style="margin-top:10px"><strong>Integrantes:</strong> Emanuel Atencio Vargas (2024079964), Julio Samuel Cortez Mamani (2023077283), Camilo Llampazo Chiroque (2024079785) y Ariana Neciosup Vargas (2024080126).</p>
         <div class="actions">
           <a class="button primary" href="downloads/informe.pdf">
             <span>Descargar Informe Final (PDF)</span>
@@ -59,33 +63,51 @@
       </aside>
     </section>
 
-    <div class="scope-note">
-      <b>Validación ejecutada en laboratorio real.</b> Desplegado sobre virtualización anidada Hyper-V en Microsoft Azure (<code>Standard_D4s_v3</code>, 16 GiB RAM) con 59 capturas de evidencia, pruebas de caída de nodos y registro segundo a segundo en CSV.
-    </div>
-
-    <section class="section" id="arquitectura">
+    <section class="section" id="problema">
       <div class="section-head">
-        <h2>Arquitectura en dos capas redundantes</h2>
-        <p class="section-intro">Cuatro máquinas virtuales conectadas al conmutador interno <code>LAN-HA</code> (192.168.10.0/24), eliminando el punto único de falla del balanceador único planteado en la etapa previa.</p>
+        <h2>Planteamiento del problema y justificación</h2>
+        <p class="section-intro">Eliminar los puntos únicos de falla tanto en el servidor web como en la capa de autenticación, DNS y asignación IP.</p>
       </div>
+      <div class="evidence-split">
+        <div class="evidence-box">
+          <h3>Descripción del problema</h3>
+          <p>Publicar un portal académico en un único servidor web lo expone a interrupciones totales ante reinicios o fallos. Asimismo, depender de un solo controlador de dominio impide iniciar sesión, resolver nombres DNS y obtener IP por DHCP cuando dicho servidor cae.</p>
+        </div>
+        <div class="evidence-box">
+          <h3>Justificación técnica</h3>
+          <p>En Unidad III se optimizó el diseño preliminar (6 VMs con ARR único <code>LB01</code>) hacia 4 VMs en Hyper-V anidado con Windows NLB, eliminando el punto único de falla del balanceador y reduciendo la memoria asignada a 8192 MB en un anfitrión de 16 GiB RAM.</p>
+        </div>
+      </div>
+    </section>
 
+    <section class="section" id="investigacion">
+      <div class="section-head">
+        <h2>Investigación y estado del arte</h2>
+        <p class="section-intro">Revisión de 87 documentos en PDF (56 fuentes citadas en APA 7, 53,6 % de 2021 a 2026) que respaldan la arquitectura y controles de seguridad.</p>
+      </div>
       <div class="hosts">
         <article>
-          <header><span>Capa de Identidad y Red</span><small>AD DS · DNS · DHCP Failover</small></header>
+          <header><span>Tecnologías analizadas</span><small>Capa Web y Red</small></header>
           <ul>
-            <li><b>DC01</b><span>Controlador primario, DNS integrado y DHCP-HA</span><code>192.168.10.10</code></li>
-            <li><b>DC02</b><span>Controlador adicional, Catálogo Global y DHCP-HA</span><code>192.168.10.11</code></li>
+            <li><b>Windows NLB</b><span>Balanceo distribuido en VIP 192.168.10.20 sin proxy único (RFC 9110)</span><code>Multicast</code></li>
+            <li><b>DFS-R</b><span>Replicación Full Mesh de C:\inetpub\portal entre WEB01 y WEB02</span><code>PortalWeb</code></li>
           </ul>
         </article>
         <article>
-          <header><span>Capa Web y Balanceo</span><small>IIS 10 · ASP.NET 4.8 · NLB · DFS-R</small></header>
+          <header><span>Tecnologías analizadas</span><small>Identidad y Seguridad</small></header>
           <ul>
-            <li><b>WEB01</b><span>Nodo primario DFS-R (PortalWeb) y miembro NLB</span><code>192.168.10.21</code></li>
-            <li><b>WEB02</b><span>Nodo réplica DFS-R y miembro NLB (VIP .20)</span><code>192.168.10.22</code></li>
+            <li><b>AD DS + DNS</b><span>Replicación multi-maestro y zonas integradas (NIST SP 800-81-2)</span><code>upt.local</code></li>
+            <li><b>DHCP Failover</b><span>Ámbito compartido 50/50 en puerto TCP 647 (NIST CSF 2.0)</span><code>DHCP-HA</code></li>
           </ul>
         </article>
       </div>
+    </section>
 
+    <section class="section" id="diseno">
+      <div class="section-head">
+        <h2>Diseño de arquitectura, red, seguridad y despliegue</h2>
+        <p class="section-intro">Cuatro máquinas virtuales en Generación 1 sobre conmutador interno <code>LAN-HA</code> (192.168.10.0/24) dentro de <code>vm-hyperv-ha</code>.</p>
+      </div>
       <div class="gallery">
         <figure class="figure-card">
           <img src="assets/diagramas/fig01_arquitectura_general.png" alt="Diagrama de arquitectura lógica en dos capas">
@@ -95,13 +117,36 @@
           <img src="assets/diagramas/fig02_topologia_red.png" alt="Diagrama de topología de red LAN-HA">
           <figcaption>Figura 2. Topología de red interna <code>LAN-HA</code> en Hyper-V anidado.</figcaption>
         </figure>
+        <figure class="figure-card">
+          <img src="assets/diagramas/fig03_diagrama_seguridad.png" alt="Diagrama de seguridad y controles">
+          <figcaption>Figura 3. Seguridad por capas: Windows Auth obligatorio, bloqueo anónimo y puertos autorizados.</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <img src="assets/diagramas/fig04_diagrama_despliegue.png" alt="Diagrama de despliegue físico y virtual">
+          <figcaption>Figura 4. Despliegue en Azure East US 2 (<code>Standard_D4s_v3</code>, 16 GiB RAM, 256 GiB SSD).</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="section" id="evidencia">
+    <section class="section" id="implementacion">
       <div class="section-head">
-        <h2>Resultados medidos en vivo</h2>
-        <p class="section-intro">Monitoreo continuo entre las 17:03:55 y las 17:17:42 (287 muestras) evaluando HTTP 200 autenticado, resolución DNS y puertos LDAP/Kerberos.</p>
+        <h2>Implementación y evidencias en vivo</h2>
+        <p class="section-intro">Capturas verificadas de AD DS, DHCP Failover, DFS-R, clúster NLB convergido, autenticación del portal y estado de recursos.</p>
+      </div>
+      <div class="gallery">
+        <figure class="figure-card"><img src="assets/evidencias/24_aduc_domain_controllers_dc01_dc02.png" alt="Controladores de dominio DC01 y DC02 como Catálogo Global en upt.local"><figcaption>Controladores de dominio DC01 y DC02 como Catálogo Global en upt.local</figcaption></figure>
+<figure class="figure-card"><img src="assets/evidencias/34_dhcp_failover_ambitos_activos.png" alt="Ámbito DHCP Failover (DHCP-HA 50/50) replicado en ambos controladores"><figcaption>Ámbito DHCP Failover (DHCP-HA 50/50) replicado en ambos controladores</figcaption></figure>
+<figure class="figure-card"><img src="assets/evidencias/46_dfsr_consola_portalweb_activo.png" alt="Grupo de replicación DFS-R PortalWeb activo entre WEB01 y WEB02"><figcaption>Grupo de replicación DFS-R PortalWeb activo entre WEB01 y WEB02</figcaption></figure>
+<figure class="figure-card"><img src="assets/evidencias/50_nlb_cluster_converged_web01_web02.png" alt="Clúster NLB portal.upt.local (192.168.10.20) en estado Converged"><figcaption>Clúster NLB portal.upt.local (192.168.10.20) en estado Converged</figcaption></figure>
+<figure class="figure-card"><img src="assets/evidencias/51_portal_verificacion_alumno1_web02.png" alt="Acceso autenticado de UPT\alumno1 atendido por WEB02"><figcaption>Acceso autenticado de UPT\alumno1 atendido por WEB02</figcaption></figure>
+<figure class="figure-card"><img src="assets/evidencias/58_verificacion_repadmin_y_dhcp_failover.jpg" alt="Verificación de replicación AD DS (repadmin) y estado DHCP-HA"><figcaption>Verificación de replicación AD DS (repadmin) y estado DHCP-HA</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section" id="resultados">
+      <div class="section-head">
+        <h2>Resultados medidos (287 muestras)</h2>
+        <p class="section-intro">Monitoreo continuo entre las 17:03:55 y las 17:17:42 evaluando HTTP 200 autenticado, resolución DNS y puertos LDAP/Kerberos.</p>
       </div>
 
       <div class="table-wrap">
@@ -123,11 +168,11 @@
       <div class="gallery">
         <figure class="figure-card">
           <img src="assets/diagramas/fig07_serie_temporal_disponibilidad.png" alt="Serie temporal de disponibilidad y latencia HTTP">
-          <figcaption>Figura 3. Serie temporal de latencia y conmutación entre nodos (287 muestras).</figcaption>
+          <figcaption>Figura 5. Serie temporal de latencia y conmutación entre nodos (287 muestras).</figcaption>
         </figure>
         <figure class="figure-card">
           <img src="assets/diagramas/fig08_distribucion_latencia_y_nodos.png" alt="Distribución de latencia HTTP y carga por nodo">
-          <figcaption>Figura 4. Histograma de latencia (media 107,2 ms) y reparto entre WEB01, WEB02, DC01 y DC02.</figcaption>
+          <figcaption>Figura 6. Histograma de latencia (media 107,2 ms) y reparto entre WEB01, WEB02, DC01 y DC02.</figcaption>
         </figure>
       </div>
 
@@ -141,6 +186,24 @@
           <h3>Bitácora de consola (TXT)</h3>
           <p>Registro secuencial segundo a segundo capturado durante la ejecución de las pruebas de caída y recuperación en el anfitrión.</p>
           <a href="downloads/resultados_completos.txt" class="text-link">Descargar resultados_completos.txt</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="conclusiones">
+      <div class="section-head">
+        <h2>Conclusiones y referencias principales</h2>
+        <p class="section-intro">Síntesis de resultados validados y marco normativo aplicado.</p>
+      </div>
+      <div class="evidence-split">
+        <div class="evidence-box">
+          <h3>Conclusiones</h3>
+          <p>La arquitectura de cuatro nodos en Hyper-V eliminó el punto único de falla tanto en la capa web como en la capa de identidad, logrando 92,31 % de disponibilidad efectiva (100 % ante caída de un DC), latencia promedio de 107,2 ms y replicación automática de contenido y ámbito DHCP.</p>
+        </div>
+        <div class="evidence-box">
+          <h3>Referencias clave (APA 7)</h3>
+          <p>Chandramouli y Rose (2013), NIST SP 800-81-2; Fielding et al. (2022), RFC 9110; Malhotra et al. (2023), IEEE Access; Microsoft Corporation (2025), [MS-ADTS]; NIST (2024), CSF 2.0; Scarfone et al. (2011), NIST SP 800-125; Swanson et al. (2010), NIST SP 800-34r1.</p>
+          <a href="fuentes.html" class="text-link">Ver biblioteca completa (91 PDFs)</a>
         </div>
       </div>
     </section>

@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam linetype ortho
+skinparam dpi 250
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam nodesep 95
+skinparam ranksep 65
+skinparam ArrowColor #334155
+skinparam ArrowThickness 1.6
+
+skinparam rectangle {
+  FontColor #0F172A
+  BorderThickness 1.8
+}
+
+rectangle "Cliente / Host Azure\nvm-hyperv-ha\n192.168.10.50/24" as C #F1F5F9;line:475569
+
+rectangle "Capa Web y Balanceo (NLB)" #EFF6FF;line:1D4ED8;text:1E3A8A {
+  rectangle "IP Virtual NLB (VIP)\nportal.upt.local\n192.168.10.20 (Multicast)" as VIP #DBEAFE;line:1D4ED8
+  rectangle "WEB01\nIIS 10 · ASP.NET 4.8\n192.168.10.21/24" as W1 #FFFFFF;line:2563EB
+  rectangle "WEB02\nIIS 10 · ASP.NET 4.8\n192.168.10.22/24" as W2 #FFFFFF;line:2563EB
+}
+
+rectangle "Capa de Identidad y Red (AD DS · DNS · DHCP)" #F0FDFA;line:0F766E;text:134E4A {
+  rectangle "DC01 (WIN-EJJ3DAC9BOU)\nAD DS · DNS · DHCP-HA\n192.168.10.10/24" as D1 #CCFBF1;line:0D9488
+  rectangle "DC02 (WIN-832REHPBEM1)\nAD DS · DNS · DHCP-HA\n192.168.10.11/24" as D2 #CCFBF1;line:0D9488
+}
+
+C -down-> VIP : "HTTP 80\n(Windows Auth)"
+VIP -down-> W1 : "Afinidad Simple"
+VIP -down-> W2 : "Afinidad Simple"
+W1 <-right-> W2 : "DFS-R\nPortalWeb"
+
+C -right-> D1 : "DNS 53"
+C -right-> D2 : "DNS Failover"
+
+W1 -down-> D1 : "LDAP 389 / Kerberos 88"
+W2 -down-> D2 : "LDAP 389 / Kerberos 88"
+D1 <-right-> D2 : "AD DS / DNS\nDHCP-HA 647"
+@enduml

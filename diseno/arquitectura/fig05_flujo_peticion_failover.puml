@@ -1,0 +1,41 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 250
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam SequenceMessageAlign center
+<style>
+participant {
+  Padding 12
+}
+</style>
+
+actor "Cliente\n192.168.10.50" as C #E2E8F0
+participant "DC01\n192.168.10.10" as D1 #CCFBF1
+participant "DC02\n192.168.10.11" as D2 #CCFBF1
+participant "VIP NLB\n192.168.10.20" as VIP #FEF3C7
+participant "WEB02\n192.168.10.22" as W2 #DBEAFE
+participant "WEB01\n192.168.10.21" as W1 #DBEAFE
+
+== Operacion Normal ==
+C -> D1 : Consulta DNS portal.upt.local
+D1 --> C : Responde VIP 192.168.10.20
+C -> VIP : GET /Default.aspx (HTTP 80)
+VIP -> W2 : Enruta por Afinidad Simple
+W2 -> D1 : Valida usuario y grupo en AD (LDAP/Kerberos)
+D1 --> W2 : Token valido (GG_Alumnos / GG_Docentes)
+W2 --> C : HTTP 200 OK (Atendido por: WEB02)
+
+== Escenario de Fallo Combinado (DC01 + WEB02 Apagados) ==
+C -> D1 : Consulta DNS (Timeout)
+note over D1 : DC01 apagado
+C -> D2 : Failover DNS a 192.168.10.11
+D2 --> C : Responde VIP 192.168.10.20
+C -> VIP : GET /estado.aspx
+note over W2 : WEB02 apagado · NLB converge (~3-7 s)
+VIP -> W1 : Redirige trafico a WEB01
+W1 -> D2 : Valida credenciales en DC02
+D2 --> W1 : Autenticacion correcta
+W1 --> C : HTTP 200 OK (Atendido por: WEB01)
+@enduml

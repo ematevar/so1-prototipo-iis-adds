@@ -1,0 +1,38 @@
+@startuml
+!include <tupadr3/common>
+!include <tupadr3/font-awesome-5/server>
+!include <tupadr3/font-awesome-5/desktop>
+!include <tupadr3/font-awesome-5/network_wired>
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam linetype ortho
+skinparam dpi 250
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam nodesep 45
+skinparam ranksep 60
+skinparam ArrowColor #334155
+skinparam ArrowThickness 1.8
+
+rectangle "Microsoft Azure East US 2 · vm-hyperv-ha (Standard_D4s_v3)" #F8FAFC;line:334155;text:0F172A {
+  FA5_DESKTOP(HOST, "Host / Cliente\nvEthernet (LAN-HA)\n192.168.10.50/24\nDNS: .10, .11", rectangle, #334155) #E2E8F0;line:475569;text:0F172A
+  FA5_NETWORK_WIRED(SW, "Switch Virtual Interno Hyper-V\nLAN-HA · 192.168.10.0/24", rectangle, #B45309) #FEF3C7;line:D97706;text:78350F
+  FA5_SERVER(D1, "DC01\n192.168.10.10/24\nAD DS · DNS · DHCP", rectangle, #0F766E) #CCFBF1;line:0D9488;text:134E4A
+  FA5_SERVER(D2, "DC02\n192.168.10.11/24\nAD DS · DNS · DHCP", rectangle, #0F766E) #CCFBF1;line:0D9488;text:134E4A
+  FA5_SERVER(W1, "WEB01\n192.168.10.21/24\nVIP: 192.168.10.20", rectangle, #1D4ED8) #DBEAFE;line:1D4ED8;text:1E3A8A
+  FA5_SERVER(W2, "WEB02\n192.168.10.22/24\nVIP: 192.168.10.20", rectangle, #1D4ED8) #DBEAFE;line:1D4ED8;text:1E3A8A
+}
+
+HOST -down- SW
+SW -down- D1
+SW -down- D2
+SW -down- W1
+SW -down- W2
+
+note bottom
+  Ambito DHCP Failover (DHCP-HA 50/50): 192.168.10.100 - 192.168.10.200 (/24) | Dominio: upt.local
+  MAC Address Spoofing: On en WEB01 y WEB02 | Registro A: portal.upt.local -> 192.168.10.20 (VIP NLB)
+end note
+@enduml

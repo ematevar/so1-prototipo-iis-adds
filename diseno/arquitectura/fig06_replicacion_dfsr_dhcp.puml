@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam linetype ortho
+skinparam dpi 250
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam nodesep 55
+skinparam ranksep 50
+skinparam ArrowThickness 1.7
+
+rectangle "Capa de Controladores de Dominio" #F0FDFA;line:0F766E {
+  rectangle "DC01 (192.168.10.10)\nNTDS · DNS · DHCP" as D1 #CCFBF1;line:0D9488
+  rectangle "DC02 (192.168.10.11)\nNTDS · DNS · DHCP" as D2 #CCFBF1;line:0D9488
+}
+
+rectangle "Capa de Servidores Web" #EFF6FF;line:1D4ED8 {
+  rectangle "WEB01 (192.168.10.21)\nC:\\inetpub\\portal (Primario)" as W1 #DBEAFE;line:2563EB
+  rectangle "WEB02 (192.168.10.22)\nC:\\inetpub\\portal (Replica)" as W2 #DBEAFE;line:2563EB
+}
+
+D1 <-right-> D2 : "1. Replicacion Multi-Maestro AD DS y DNS\n2. DHCP Failover DHCP-HA (50% / 50%, TCP 647)"
+W1 <-right-> W2 : "3. Replicacion DFS-R (Grupo PortalWeb)\nTopologia Full Mesh · Default.aspx y estado.aspx"
+D1 -down-> W1 : "Configuracion DFS-R\ny politicas de dominio"
+D2 -down-> W2 : "Validacion de cuentas\ny grupos de acceso"
+@enduml

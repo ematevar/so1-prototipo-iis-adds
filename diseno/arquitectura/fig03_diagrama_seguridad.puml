@@ -1,0 +1,35 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam linetype ortho
+skinparam dpi 250
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam nodesep 45
+skinparam ranksep 55
+skinparam ArrowColor #334155
+skinparam ArrowThickness 1.6
+
+rectangle "Zona de Acceso (Cliente)" #F8FAFC;line:475569 {
+  rectangle "Usuario de Dominio\nUPT\\alumno1 (GG_Alumnos)\nUPT\\docente1 (GG_Docentes)" as U #E2E8F0;line:475569
+}
+
+rectangle "Perimetro y Balanceo" #FFFBEB;line:D97706 {
+  rectangle "Cluster NLB (192.168.10.20)\nRegla puerto TCP 80 · Afinidad Simple\nMAC Spoofing controlado en Hyper-V" as NLB #FEF3C7;line:D97706
+}
+
+rectangle "Capa de Aplicacion Web (IIS 10)" #EFF6FF;line:1D4ED8 {
+  rectangle "WEB01 y WEB02\nAnonymous Auth: Disabled\nWindows Auth: Enabled (Negotiate/NTLM)\nPermisos NTFS en C:\\inetpub\\portal" as WEB #DBEAFE;line:1D4ED8
+}
+
+rectangle "Capa de Identidad y Auditoria" #F0FDFA;line:0F766E {
+  rectangle "DC01 y DC02 (AD DS + DNS + DHCP)\nDNS 53 · Kerberos 88 · LDAP 389\nRPC 135 · SMB 445 · Failover 647" as DC #CCFBF1;line:0D9488
+  rectangle "Respaldo y Trazabilidad\nSysprep Base VHDX · Logs IIS\nCSV/TXT de disponibilidad y latencia" as LOG #DCFCE7;line:15803D
+}
+
+U -down-> NLB : "HTTP TCP 80"
+NLB -down-> WEB : "Trafico filtrado"
+WEB -down-> DC : "Validacion de identidad y grupos"
+DC -right-> LOG : "Evidencia y auditoria"
+@enduml

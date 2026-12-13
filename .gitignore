@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+config/lab.local.json
+evidence/laboratorio/*
+!evidence/laboratorio/README.md
+*.log
+*.vdi
+*.vmdk
+*.iso
+*.msi
+*.pfx
+*.key
+.DS_Store

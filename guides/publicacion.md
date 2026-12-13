@@ -1,16 +1,19 @@
-# Publicación y paquete de entrega
+# Publicación y entrega
 
-1. Publica el contenido de la raíz en un repositorio propio. El workflow Pages sólo publica `docs/`; `demo/` y los scripts no se ejecutan en GitHub Pages.
-2. En **Settings → Pages** selecciona **GitHub Actions**. Guarda la URL real devuelta por el workflow. La disponibilidad depende de la configuración y plan de GitHub.
-3. Los resultados de las pruebas CI se encuentran en **Actions → Comprobar prototipo → Artifacts**. La primera ejecución debe terminar antes de presentarla como evidencia.
-4. Descarga el PDF desde el portal y comprueba sus rutas. Si actualizas el informe, reemplaza `docs/downloads/informe.pdf` y revisa coherencia con los scripts.
-5. Copia a tu Drive/OneDrive el informe, presentación cuando exista, resultados y vínculo al repositorio. No se crea un enlace ficticio en este paquete.
-6. Entrega las URL reales del repositorio, Pages y Drive. Mantén visibles las diferencias entre demostración Python y laboratorio Windows.
+Portal: https://ematevar.github.io/so1-prototipo-iis-adds/
+Repositorio: https://github.com/ematevar/so1-prototipo-iis-adds
 
-## Antes de hacer público
+## Mantener la publicación actual
 
-- Revisa los autores del PDF y acuerda su publicación.
-- Elimina datos institucionales sensibles de capturas/logs.
-- No publiques `lab.local.json`, credenciales, contraseñas DSRM, certificados privados, instaladores o discos.
-- No publiques la carpeta FUENTES con PDFs de terceros. La bibliografía y los enlaces son suficientes para este paquete.
-- Este repositorio no asigna automáticamente una licencia. Define con el equipo los permisos de su código y documento.
+1. Sube a la raíz del repositorio el contenido de esta carpeta, incluidos los archivos ocultos `.gitignore`, `.gitattributes` y `.github/`.
+2. Conserva **Settings → Pages → Deploy from a branch → main → /docs**. Deja Custom domain vacío. El sitio estático funciona sin ejecutar los workflows del paquete.
+3. Reemplaza `docs/downloads/informe.pdf` al actualizar el documento. Tras el despliegue, descarga el archivo desde el portal para revisar que sea la nueva versión.
+4. Las pruebas CI requieren subir `.github/workflows/checks.yml`. Comprueba su resultado en Actions antes de presentarlo como aprobado; la ejecución local no demuestra que CI haya terminado.
+5. El workflow `pages.yml` permite cambiar a despliegue con GitHub Actions si se desea. Selecciona una sola modalidad para publicar.
+6. Para entregar, adjunta el PDF y el vínculo al portal. Si el docente exige Drive/OneDrive, crea y comprueba ese enlace por separado: todavía no se ha proporcionado.
+
+## Alcance de la evidencia
+
+GitHub Pages aloja documentación, el importador CSV y archivos exportados. La PoC Python se ejecuta con `python demo/server.py` en el equipo local. IIS/ARR y AD DS/DNS necesitan las VMs Windows de la universidad y su propia evidencia.
+
+No publiques `lab.local.json`, credenciales, inventarios institucionales sin anonimizar, instaladores, VDI o los PDFs de terceros de FUENTES. Revisa la identidad de los autores antes de publicar el informe. La licencia de redistribución sigue pendiente de decisión del equipo.

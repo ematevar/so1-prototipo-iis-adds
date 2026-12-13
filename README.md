@@ -1,6 +1,14 @@
 # Continuidad · Prototipo IIS / AD DS
 
-Repositorio académico de Sistemas Operativos I (UPT), preparado para subir a GitHub. Implementa una **PoC HTTP portable ejecutable** y contiene el sitio estático y las guías para el laboratorio Windows Server 2022. No afirma que la PoC Python sea IIS, ARR, AD DS o un ensayo en las estaciones universitarias.
+Repositorio académico de Sistemas Operativos I (UPT), publicado en GitHub. Implementa una **PoC HTTP portable ejecutable** y contiene el sitio estático y las guías para el laboratorio Windows Server 2022. No afirma que la PoC Python sea IIS, ARR, AD DS o un ensayo en las estaciones universitarias.
+
+## Publicación
+
+- Portal: https://ematevar.github.io/so1-prototipo-iis-adds/
+- Repositorio: https://github.com/ematevar/so1-prototipo-iis-adds
+- Informe: [descargar PDF](docs/downloads/informe.pdf).
+
+El portal público muestra documentación y evidencia exportada. Para usar los controles del laboratorio portable, ejecuta el servidor local.
 
 ## Probar ahora
 
@@ -61,15 +69,15 @@ Lee [la guía de implementación](guides/laboratorio.md) y [los criterios de pru
    git init -b main
    git add .
    git commit -m "Agregar prototipo y portal académico"
-   git remote add origin https://github.com/TU_USUARIO/TU_REPOSITORIO.git
+   git remote add origin https://github.com/ematevar/so1-prototipo-iis-adds.git
    git push -u origin main
    ```
 
-   Sustituye usuario y repositorio por los reales. No incrustes tokens en la URL.
-4. En GitHub: **Settings → Pages → Source: GitHub Actions**. Ejecuta `Publicar portal en GitHub Pages` si no se lanzó al hacer push.
-5. Guarda la URL real mostrada por Actions. El portal tiene rutas relativas compatibles con `https://usuario.github.io/repositorio/`.
+   Si ya tienes el repositorio clonado, usa esa copia y omite init y remote add. No incrustes tokens en la URL.
+4. Para conservar la publicación actual: **Settings → Pages → Deploy from a branch → main → /docs**. Deja Custom domain vacío.
+5. El paquete incluye también un workflow Pages como alternativa. Usa una sola modalidad de despliegue; para Actions, sube `.github/` y selecciona GitHub Actions como origen. Los controles locales no se ejecutan en Pages.
 
-No se ha creado un repositorio remoto ni publicado un sitio por este paquete. No se agregó una licencia de redistribución por defecto; el equipo debe decidirla para su código y documentación.
+El equipo publicó el repositorio y el portal indicados arriba; su acceso y la descarga del PDF se comprobaron el 11 de noviembre de 2026. Las actualizaciones locales requieren subir los archivos modificados a GitHub. No se agregó una licencia de redistribución por defecto; el equipo debe decidirla para su código y documentación.
 
 ## Límites y resultado académico
 

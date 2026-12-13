@@ -2,7 +2,9 @@
   "portable_http": "Ejecutado: ver evidence/portable/validation.json",
   "windows_iis_arr": "Pendiente de ejecutar en Windows Server 2022",
   "ad_ds_dns": "Pendiente de implementación y evidencia",
-  "github_pages": "Preparado; aún no publicado",
+  "github_pages": "Publicado: https://ematevar.github.io/so1-prototipo-iis-adds/",
   "ip_laboratorio": "Pendientes de registrar; no se inventaron",
-  "documento": "Incluido en docs/downloads/informe.pdf"
+  "documento": "Incluido en docs/downloads/informe.pdf",
+  "repositorio": "https://github.com/ematevar/so1-prototipo-iis-adds",
+  "actualizacion": "Los cambios de esta copia local deben subirse a GitHub."
 }
